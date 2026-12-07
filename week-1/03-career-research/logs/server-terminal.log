@@ -1,0 +1,51 @@
+﻿Career Research Assistant running on http://localhost:3003
+
+--- Agent run for "Frontend Developer" (India) ---
+[tool call] tavily_search -> {"query":"frontend developer fresher job requirements India 2026 skills"}
+[tool result] tavily_search: 5 results
+   - https://www.eventbeep.com/en/career-guides/frontend-developer-salary-in-india
+   - https://www.placement-officer.com/2026/09/data-eminence-hiring-frontend-developer.html
+   - https://requirehire.com/blog/web-developer-jobs-for-freshers-in-india-2026-complete-guide-employer-insight
+   - https://resources.instahyre.com/blog/frontend-developer-salary-in-india
+   - https://myinternships.in/fresher-jobs/frontend-developer-fresher-jobs
+[source check] 5/5 links in the answer came from search results
+
+--- Agent run for "Backend Developer" (India) ---
+[tool call] tavily_search -> {"query":"backend developer fresher job requirements India Nodejs JavaScript MongoDB"}
+[tool result] tavily_search: 5 results
+   - https://www.placementindia.com/job-search/mongodb-fresher-jobs.htm
+   - https://in.indeed.com/q-backend-developer-fresher,-nodejs-l-noida,-uttar-pradesh-jobs.html
+   - https://www.glassdoor.co.in/Job/india-fresher-mongodb-node-js-developer-jobs-SRCH_IL.0,5_IN115_KO6,39.htm
+   - https://www.shine.com/jobs/nodejs-backend-developer/chicmic-studios/18393590
+   - https://cutshort.io/job/Backend-Developer-Nodejs-Bengaluru-Bangalore-Marmeto-obfNDupn
+[source check] 5/5 links in the answer came from search results
+
+--- Agent run for "AI Engineer" (India) ---
+[tool call] tavily_search -> {"query":"AI engineer fresher job requirements India 2026 skills"}
+[tool result] tavily_search: 5 results
+   - https://aijobindia.com/ai-engineer-salary-in-india
+   - https://papersadda.com/article/ai-genai-jobs-for-freshers-india-2026
+   - https://wininlifeacademy.com/ai-jobs-for-freshers-in-india
+   - https://technicaladda.in/ai-jobs-for-freshers-india
+   - https://www.aiacademia.in/blog/ai-jobs-for-freshers-india-2026
+[source check] 5/5 links in the answer came from search results
+
+--- Agent run for "Backend Developer" (Berlin, Germany) ---
+[tool call] tavily_search -> {"query":"backend developer junior java spring boot jobs Berlin 2026"}
+[tool result] tavily_search: 5 results
+   - https://www.glassdoor.com/Job/germany-jr-java-developer-jobs-SRCH_IL.0,7_IN96_KO8,25.htm
+   - https://www.stepstone.de/jobs/spring-boot-developer/in-berlin
+   - https://www.stepstone.de/jobs/java-backend-developer/in-berlin
+   - https://jobrise.io/en/blog/backend-developer-jobs-berlin-2026-application-guide
+   - https://www.stepstone.de/jobs/spring-boot-developer
+[source check] 4/4 links in the answer came from search results
+
+--- Agent run for "Full Stack Developer" (Bangalore, India) ---
+[tool call] tavily_search -> {"query":"full stack developer fresher job requirements Bangalore 2026"}
+[tool result] tavily_search: 5 results
+   - https://www.shine.com/jobs/full-stack-react-js-developer/taggd/18161876
+   - https://bebee.com/in/jobs/role/full-stack-developer/bangalore
+   - https://internshala.com/job/detail/fresher-full-stack-developer-job-in-bangalore-at-taslainfo1789985125
+   - https://www.linkedin.com/posts/mahidhar07_we-are-hiring-position-full-stack-developer-activity-7477927373875830784-_AOH
+   - https://apna.co/jobs/full-stack-developer-jobs-in-bengaluru
+[source check] 4/4 links in the answer came from search results

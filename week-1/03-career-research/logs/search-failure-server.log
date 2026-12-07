@@ -1,0 +1,42 @@
+﻿Career Research Assistant running on http://localhost:3013
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    date: 'Wed, 02 Dec 2026 12:13:19 GMT',
+    'content-type': 'application/json',
+    'content-length': '64',
+    connection: 'keep-alive',
+    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;"
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    date: 'Wed, 02 Dec 2026 12:13:20 GMT',
+    'content-type': 'application/json',
+    'content-length': '64',
+    connection: 'keep-alive',
+    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;"
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+
+--- Agent run for "Backend Developer" (India) ---
+[tool call] tavily_search -> {"query":"backend developer fresher job requirements India 2026 Node.js MongoDB"}
+[tool result] tavily_search (failed): {"error":"Error 401: Unauthorized: missing or invalid API key."}
+[tool call] tavily_search -> {"query":"Nodejs backend developer fresher jobs India requirements"}
+[tool result] tavily_search (failed): {"error":"Error 401: Unauthorized: missing or invalid API key."}
+[source check] 0/0 links in the answer came from search results

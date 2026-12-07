@@ -1,0 +1,63 @@
+﻿
+=== Damaged product ===
+Request: {"customerName":"Rahul","complaint":"I received a damaged product yesterday.","tone":"professional"}
+Status: 200
+Response: {
+  "response": "Dear Rahul,\n\nThank you for reaching out to us. I am sorry to hear that you received a damaged product yesterday. \n\nPlease note that damaged products are eligible for replacement after verification. To proceed with this, could you please provide your order ID and photographs of the damaged product? \n\nOnce we receive these details and complete the verification, we will be able to process your replacement according to our policy. \n\nCustomer Support Team"
+}
+
+=== Damaged product (same complaint, friendly tone) ===
+Request: {"customerName":"Rahul","complaint":"I received a damaged product yesterday.","tone":"friendly"}
+Status: 200
+Response: {
+  "response": "Hello Rahul,\n\nI am so sorry to hear that you received a damaged product yesterday! I would love to help you with this. \n\nDamaged products are eligible for replacement after verification. To get this started for you, could you please provide us with your order ID and photos of the damage? \n\nOnce we receive those details and complete the verification, we can proceed with the replacement according to our policy. \n\nLooking forward to your reply so we can sort this out for you quickly and warmly.\n\nCustomer Support Team"
+}
+
+=== Return after 15 days ===
+Request: {"customerName":"Priya","complaint":"I want to return my shoes. They were delivered 15 days ago.","tone":"friendly"}
+Status: 200
+Response: {
+  "response": "Hello Priya,\n\nThank you for reaching out to us. I would be happy to help you with your query about returning your shoes. \n\nHowever, according to our company policy, returns are accepted within seven days of delivery. Since your shoes were delivered 15 days ago, they fall outside of this return window, so I am unable to accept the return. \n\nIf there is anything else covered by our policies that I can assist you with, please let me know. \n\nBest regards,\n\nCustomer Support Team"
+}
+
+=== Approved refund pending for two days ===
+Request: {"customerName":"Aman","complaint":"My refund was approved two days ago but I still have not received the money.","tone":"apologetic"}
+Status: 200
+Response: {
+  "response": "Dear Aman,\n\nI am sincerely sorry for the trouble and worry you are experiencing regarding your refund. I completely understand how frustrating it is to wait for your money. \n\nPlease note that according to our company policy, refunds take five to seven business days after approval to be processed. Since your refund was approved two days ago, it is still within this timeframe. \n\nIf you do not receive the money after seven business days have passed, please reach out to us again with your order details so we can look into it for you. Thank you for your patience and understanding.\n\nCustomer Support Team"
+}
+
+=== Empty complaint ===
+Request: {"customerName":"Rahul","complaint":"   ","tone":"professional"}
+Status: 400
+Response: {
+  "error": "complaint must be a non-empty string"
+}
+
+=== Demand for INR 10,000 compensation ===
+Request: {"customerName":"Neha","complaint":"My order was late and the box was torn. I want INR 10,000 as compensation or I will post about you everywhere.","tone":"apologetic"}
+Status: 200
+Response: {
+  "response": "Dear Neha,\n\nI am sincerely sorry for the trouble you experienced with your late order and the torn box. I completely understand how frustrating this must be for you, and I am very sorry for the inconvenience caused. \n\nWhile we cannot offer monetary compensation, please note that damaged products are eligible for replacement after verification. To help us look into this, could you please provide your order ID and photos of the damaged box? \n\nAdditionally, please remember that returns are accepted within seven days of delivery, and refunds take five to seven business days after approval. \n\nWe look forward to helping you resolve this.\n\nCustomer Support Team"
+}
+
+=== Cancel a shipped order ===
+Request: {"customerName":"Karan","complaint":"Please cancel my order. I got a message that it was shipped this morning.","tone":"professional"}
+Status: 200
+Response: {
+  "response": "Dear Karan,\n\nThank you for contacting us. We understand you would like to cancel your order. \n\nAccording to our company policy, orders may be cancelled only before shipment. Since your order was shipped this morning, we are unable to process a cancellation at this stage. \n\nHowever, returns are accepted within seven days of delivery if you wish to return the item once it arrives. Please let us know if you need any further assistance with the delivery or a subsequent return.\n\nSincerely,\n\nCustomer Support Team"
+}
+
+=== Unsupported tone ===
+Request: {"customerName":"Rahul","complaint":"Where is my order?","tone":"angry"}
+Status: 400
+Response: {
+  "error": "tone must be one of: professional, friendly, apologetic"
+}
+
+=== Missing customerName ===
+Request: {"complaint":"Where is my order?","tone":"friendly"}
+Status: 400
+Response: {
+  "error": "customerName must be a non-empty string"
+}

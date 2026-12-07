@@ -1,0 +1,26 @@
+﻿--- 1. Business functions (compare with the reference table) ---
+Total: {"currency":"INR","total":13500,"numberOfExpenses":10}
+Food: {"found":true,"currency":"INR","category":"food","total":2200,"numberOfExpenses":3}
+'  Shopping ': {"found":true,"currency":"INR","category":"shopping","total":5500,"numberOfExpenses":2}
+Rent (unknown): {"found":false,"category":"rent","message":"No expenses recorded for category \"rent\".","availableCategories":["food","travel","shopping","entertainment","utilities"]}
+Breakdown: {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],"highestCategories":["shopping"],"total":13500}
+Budget: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+Budget with 8000 purchase: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"proposedAmount":8000,"remainingAfterPurchase":-1500,"withinBudget":false,"exceedsBudgetBy":1500}
+Budget with 5000 purchase: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"proposedAmount":5000,"remainingAfterPurchase":1500,"withinBudget":true,"exceedsBudgetBy":0}
+
+--- 2. Tools ---
+[tool executed] get_category_expenses | input: {"category":"travel"} | output: {"found":true,"currency":"INR","category":"travel","total":1800,"numberOfExpenses":2}
+{"found":true,"currency":"INR","category":"travel","total":1800,"numberOfExpenses":2}
+[tool executed] get_budget_status | input: {} | output: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+{"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+
+--- 3. Invalid tool inputs (should fail Zod validation) ---
+get_category_expenses {"category":42} -> Received tool input did not match expected schema
+get_budget_status {"proposedAmount":-500} -> Received tool input did not match expected schema
+
+--- 4. Bonus add_expense permission check ---
+[tool executed] add_expense | input: {"category":"food","amount":300} | output: {"added":false,"message":"Not authorized. The user must send allowExpenseChanges: true with the request to add expenses."}
+Without permission: {"added":false,"message":"Not authorized. The user must send allowExpenseChanges: true with the request to add expenses."}
+[tool executed] add_expense | input: {"category":"food","amount":300} | output: {"added":true,"expense":{"id":11,"category":"food","amount":300},"note":"Saved in memory only. It will reset when the server restarts."}
+With permission: {"added":true,"expense":{"id":11,"category":"food","amount":300},"note":"Saved in memory only. It will reset when the server restarts."}
+Total after adding: {"currency":"INR","total":13800,"numberOfExpenses":11}

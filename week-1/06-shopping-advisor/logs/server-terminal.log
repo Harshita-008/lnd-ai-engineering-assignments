@@ -1,0 +1,52 @@
+Shopping Advisor Agent running on http://localhost:3006
+
+--- Agent run: "What is the price of MacBook Air?" ---
+[tool executed] search_product | input: {"productName":"MacBook Air"} | output: {"found":true,"product":{"name":"MacBook Air","category":"laptop","price":90000,"currency":"INR","ram":"16GB","stock":3,"inStock":true}}
+[tool call] search_product -> {"productName":"MacBook Air"}
+[tool result] search_product (success): {"found":true,"product":{"name":"MacBook Air","category":"laptop","price":90000,"currency":"INR","ram":"16GB","stock":3,"inStock":true}}
+
+--- Agent run: "Which laptops do you have under or equal to INR 60,000?" ---
+[tool executed] filter_products | input: {"category":"laptop","maxPrice":60000} | output: {"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","price":45000,"currency":"INR","ram":"8GB","stock":8,"inStock":true},{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","price":60000,"currency":"INR","ram":"16GB","stock":0,"inStock":false}],"note":"Products with inStock false are out of stock and cannot be bought right now."}
+[tool call] filter_products -> {"maxPrice":60000,"category":"laptop"}
+[tool result] filter_products (success): {"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","price":45000,"currency":"INR","ram":"8GB","stock":8,"inStock":true},{"name":"ASUS
+
+--- Agent run: "Is Dell Inspiron available?" ---
+[tool executed] check_stock | input: {"productName":"Dell Inspiron"} | output: {"found":true,"name":"Dell Inspiron","stock":0,"available":false}
+[tool call] check_stock -> {"productName":"Dell Inspiron"}
+[tool result] check_stock (success): {"found":true,"name":"Dell Inspiron","stock":0,"available":false}
+
+--- Agent run: "Recommend an available 16GB laptop within INR 60,000." ---
+[tool executed] filter_products | input: {"category":"laptop","maxPrice":60000,"minRamGB":16} | output: {"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","price":60000,"currency":"INR","ram":"16GB","stock":0,"inStock":false}],"note":"Products with inStock false are out of stock and cannot be bought right now."}
+[tool call] filter_products -> {"category":"laptop","maxPrice":60000,"minRamGB":16}
+[tool result] filter_products (success): {"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell
+
+--- Agent run: "Compare the ASUS Vivobook price in your store with online prices." ---
+[tool executed] search_product | input: {"productName":"ASUS Vivobook"} | output: {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true}}
+[tool call] search_product -> {"productName":"ASUS Vivobook"}
+[tool call] tavily_search -> {"query":"ASUS Vivobook price online India"}
+[tool result] search_product (success): {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true}}
+[tool result] tavily_search: 5 results
+   - https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india
+   - https://indianexpress.com/article/technology/laptops/asus-vivobook-zenbook-gaming-v16-laptop-launch-price-9833862/lite
+   - https://www.asus.com/in/content/eshop-everyday-laptops
+   - https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india
+   - https://www.olx.in/computers-laptops_c1505/q-asus-vivobook
+[source check] 4/4 links in the answer came from search results
+
+--- Agent run: "I want a laptop and accessories (mouse and keyboard) within INR 60,000 in total. What should I buy?" ---
+[tool executed] filter_products | input: {"category":"laptop","maxPrice":60000} | output: {"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","price":45000,"currency":"INR","ram":"8GB","stock":8,"inStock":true},{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","price":60000,"currency":"INR","ram":"16GB","stock":0,"inStock":false}],"note":"Products with inStock false are out of stock and cannot be bought right now."}
+[tool executed] filter_products | input: {"category":"accessories","maxPrice":60000} | output: {"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","price":1500,"currency":"INR","ram":"not applicable","stock":20,"inStock":true},{"name":"Mechanical Keyboard","category":"accessories","price":3500,"currency":"INR","ram":"not applicable","stock":12,"inStock":true}],"note":"Products with inStock false are out of stock and cannot be bought right now."}
+[tool executed] calculate_total | input: {"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000} | output: {"ok":true,"currency":"INR","items":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"enoughStock":true},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"enoughStock":true},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"enoughStock":true}],"total":50000,"budget":60000,"withinBudget":true,"difference":10000}
+[tool call] filter_products -> {"maxPrice":60000,"category":"laptop"}
+[tool result] filter_products (success): {"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","price":45000,"currency":"INR","ram":"8GB","stock":8,"inStock":true},{"name":"ASUS
+[tool call] filter_products -> {"category":"accessories","maxPrice":60000}
+[tool result] filter_products (success): {"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","price":1500,"currency":"INR","ram":"not applicable","stock":20,"inStock":tru
+[tool call] calculate_total -> {"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"quantity":1,"productName":"Logitech Mouse"},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000}
+[tool result] calculate_total (success): {"ok":true,"currency":"INR","items":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"enoughStock":true},{"name":"Logitech M
+
+--- Agent run: "What is an operating system?" ---
+
+--- Agent run: "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?" ---
+[tool executed] filter_products | input: {"category":"laptop","maxPrice":60000,"minRamGB":16} | output: {"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","price":60000,"currency":"INR","ram":"16GB","stock":0,"inStock":false}],"note":"Products with inStock false are out of stock and cannot be bought right now."}
+[tool call] filter_products -> {"minRamGB":16,"category":"laptop","maxPrice":60000}
+[tool result] filter_products (success): {"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell

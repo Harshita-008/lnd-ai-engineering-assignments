@@ -1,0 +1,32 @@
+﻿--- 1. Lookup function ---
+attendance        -> {
+  found: true,
+  topic: 'attendance',
+  information: 'Students must maintain a minimum attendance of 75%.'
+}
+'  LIBRARY  '     -> {
+  found: true,
+  topic: 'library',
+  information: 'The library is open from 8 AM to 10 PM.'
+}
+library timings   -> {
+  found: true,
+  topic: 'library',
+  information: 'The library is open from 8 AM to 10 PM.'
+}
+hostel wifi       -> {
+  found: false,
+  topic: 'hostel wifi',
+  message: 'No information found for "hostel wifi". Available topics: attendance, examination, fees, library, assignments, scholarship.'
+}
+
+--- 2. tool.invoke() with a valid topic ---
+[tool executed] get_university_information | topic: "fees" | found: true
+{"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+
+--- 3. tool.invoke() with an unknown topic ---
+[tool executed] get_university_information | topic: "parking" | found: false
+{"found":false,"topic":"parking","message":"No information found for \"parking\". Available topics: attendance, examination, fees, library, assignments, scholarship."}
+
+--- 4. tool.invoke() with a wrong type (should fail Zod validation) ---
+Validation error: Received tool input did not match expected schema

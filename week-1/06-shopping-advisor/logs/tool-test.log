@@ -1,0 +1,24 @@
+﻿--- 1. search_product ---
+MacBook Air: {"found":true,"product":{"name":"MacBook Air","category":"laptop","price":90000,"currency":"INR","ram":"16GB","stock":3,"inStock":true}}
+'vivobook': {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true}}
+iPhone (unknown): {"found":false,"message":"\"iPhone\" is not in our store catalogue."}
+
+--- 2. filter_products ---
+laptops <= 60000: ["Lenovo IdeaPad","ASUS Vivobook","Dell Inspiron"]
+laptops <= 55000 (equal price included): ["Lenovo IdeaPad","ASUS Vivobook"]
+laptops <= 60000 with 16GB: [{"name":"ASUS Vivobook","category":"laptop","price":55000,"currency":"INR","ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","price":60000,"currency":"INR","ram":"16GB","stock":0,"inStock":false}]
+laptops with 32GB: {"count":0,"products":[],"message":"No products found for these filters. Store categories: laptop, accessories."}
+accessories with 8GB RAM: 0
+
+--- 3. check_stock ---
+Dell Inspiron: {"found":true,"name":"Dell Inspiron","stock":0,"available":false}
+Logitech Mouse: {"found":true,"name":"Logitech Mouse","stock":20,"available":true}
+
+--- 4. Bonus calculate_total ---
+IdeaPad + Mouse + Keyboard, budget 60000: {"ok":true,"currency":"INR","items":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"enoughStock":true},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"enoughStock":true},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"enoughStock":true}],"total":50000,"budget":60000,"withinBudget":true,"difference":10000}
+ASUS Vivobook + Keyboard, budget 58000: {"ok":true,"currency":"INR","items":[{"name":"ASUS Vivobook","unitPrice":55000,"quantity":1,"lineTotal":55000,"enoughStock":true},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"enoughStock":true}],"total":58500,"budget":58000,"withinBudget":false,"difference":-500}
+
+--- 5. Invalid tool inputs (should fail Zod validation) ---
+filter_products {"category":"laptop","maxPrice":-100} -> Received tool input did not match expected schema
+filter_products {"category":"laptop","minRamGB":"16GB"} -> Received tool input did not match expected schema
+calculate_total {"items":[{"productName":"MacBook Air","quantity":0}]} -> Received tool input did not match expected schema

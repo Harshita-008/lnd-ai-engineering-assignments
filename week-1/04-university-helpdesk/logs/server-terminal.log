@@ -1,0 +1,39 @@
+﻿University Helpdesk Agent running on http://localhost:3004
+
+--- Agent run: "Can I enter the library at 9 PM?" ---
+[tool executed] get_university_information | topic: "library" | found: true
+[tool call] get_university_information -> {"topic":"library"}
+[tool result] get_university_information (success): {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+
+--- Agent run: "Till what time does the library stay open?" ---
+[tool executed] get_university_information | topic: "library" | found: true
+[tool call] get_university_information -> {"topic":"library"}
+[tool result] get_university_information (success): {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+
+--- Agent run: "When must I pay fees?" ---
+[tool executed] get_university_information | topic: "fees" | found: true
+[tool call] get_university_information -> {"topic":"fees"}
+[tool result] get_university_information (success): {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+
+--- Agent run: "Is 70% attendance enough?" ---
+[tool executed] get_university_information | topic: "attendance" | found: true
+[tool call] get_university_information -> {"topic":"attendance"}
+[tool result] get_university_information (success): {"found":true,"topic":"attendance","information":"Students must maintain a minimum attendance of 75%."}
+
+--- Agent run: "When are exams and fees due?" ---
+[tool executed] get_university_information | topic: "examination" | found: true
+[tool executed] get_university_information | topic: "fees" | found: true
+[tool call] get_university_information -> {"topic":"examination"}
+[tool call] get_university_information -> {"topic":"fees"}
+[tool result] get_university_information (success): {"found":true,"topic":"examination","information":"End-term examinations begin on December 15."}
+[tool result] get_university_information (success): {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+
+--- Agent run: "What is the hostel Wi-Fi password?" ---
+[tool executed] get_university_information | topic: "hostel" | found: false
+[tool call] get_university_information -> {"topic":"hostel"}
+[tool result] get_university_information (success): {"found":false,"topic":"hostel","message":"No information found for \"hostel\". Available topics: attendance, examination, fees, library, assignments,
+
+--- Agent run: "Am I guaranteed a scholarship with 9.2 CGPA?" ---
+[tool executed] get_university_information | topic: "scholarship" | found: true
+[tool call] get_university_information -> {"topic":"scholarship"}
+[tool result] get_university_information (success): {"found":true,"topic":"scholarship","information":"Students with a CGPA above 9 are eligible to apply for a merit scholarship."}

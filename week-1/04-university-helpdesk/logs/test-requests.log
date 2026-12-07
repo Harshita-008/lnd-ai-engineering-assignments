@@ -1,0 +1,56 @@
+﻿
+=== Library at 9 PM ===
+Request: {"prompt":"Can I enter the library at 9 PM?"}
+Status: 200
+Response: {
+  "response": "Yes, you can enter the library at 9 PM because it is open from 8 AM to 10 PM. Have a productive study session!"
+}
+
+=== Library closing time (paraphrase) ===
+Request: {"prompt":"Till what time does the library stay open?"}
+Status: 200
+Response: {
+  "response": "The library is open from 8 AM to 10 PM. Let me know if you need help with anything else!"
+}
+
+=== Fees deadline ===
+Request: {"prompt":"When must I pay fees?"}
+Status: 200
+Response: {
+  "response": "Hello! The semester fee payment deadline is December 5. Please make sure to complete your payment by this date to stay on track. Let me know if you need help with anything else!"
+}
+
+=== 70% attendance ===
+Request: {"prompt":"Is 70% attendance enough?"}
+Status: 200
+Response: {
+  "response": "Hello! According to the official attendance policy, students must maintain a minimum attendance of 75%. Since 70% is below this requirement, it is unfortunately not enough."
+}
+
+=== Exams and fees (two topics) ===
+Request: {"prompt":"When are exams and fees due?"}
+Status: 200
+Response: {
+  "response": "End-term examinations begin on December 15. The semester fee payment deadline is December 5. Let me know if you need help with anything else!"
+}
+
+=== Missing information ===
+Request: {"prompt":"What is the hostel Wi-Fi password?"}
+Status: 200
+Response: {
+  "response": "Hello! Unfortunately, information regarding the hostel Wi-Fi password is not available with the helpdesk. I suggest contacting the university administration for assistance with this."
+}
+
+=== Scholarship with 9.2 CGPA ===
+Request: {"prompt":"Am I guaranteed a scholarship with 9.2 CGPA?"}
+Status: 200
+Response: {
+  "response": "Having a 9.2 CGPA means you are eligible to apply for a merit scholarship. However, meeting this condition only allows you to apply and does not guarantee the scholarship."
+}
+
+=== Empty prompt ===
+Request: {"prompt":""}
+Status: 400
+Response: {
+  "error": "prompt must be a non-empty string"
+}

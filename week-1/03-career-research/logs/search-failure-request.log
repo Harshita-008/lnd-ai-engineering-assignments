@@ -1,0 +1,7 @@
+﻿
+=== Backend role, Node.js skills ===
+Request: {"targetRole":"Backend Developer","currentSkills":["JavaScript","Node.js","Express","MongoDB"],"experienceLevel":"Fresher","location":"India"}
+Status: 502
+Response: {
+  "error": "Web search failed, so current job requirements could not be researched. Please try again later."
+}

@@ -1,0 +1,77 @@
+
+=== Total spent ===
+Request: {"prompt":"How much have I spent?"}
+Status: 200
+Response: {
+  "response": "You have spent INR 13,500 this month."
+}
+
+=== Food spending ===
+Request: {"prompt":"How much did I spend on food?"}
+Status: 200
+Response: {
+  "response": "You spent INR 2,200 on food."
+}
+
+=== Highest category ===
+Request: {"prompt":"Which category is highest?"}
+Status: 200
+Response: {
+  "response": "The category with the highest spending is shopping with a total of INR 5,500."
+}
+
+=== Remaining budget ===
+Request: {"prompt":"How much budget remains?"}
+Status: 200
+Response: {
+  "response": "Your remaining budget is INR 6,500 out of a total monthly budget of INR 20,000, with total expenses of INR 13,500."
+}
+
+=== Can I spend 8000 more ===
+Request: {"prompt":"Can I spend another INR 8,000?"}
+Status: 200
+Response: {
+  "response": "No, you cannot spend another INR 8,000. Your monthly budget is INR 20,000, you have already spent INR 13,500, and your remaining balance is INR 6,500. Spending INR 8,000 would exceed your budget by INR 1,500."
+}
+
+=== Reduce expenses ===
+Request: {"prompt":"How can I reduce expenses?"}
+Status: 200
+Response: {
+  "response": "Based on your expense breakdown, your total spending this month is INR 13,500. Your highest spending category is shopping at INR 5,500, followed by food and entertainment at INR 2,200 each, and travel and utilities at INR 1,800 each.\n\nTo reduce your expenses, I suggest:\n- Since shopping is your largest expense at INR 5,500, try setting a strict monthly limit or waiting 48 hours before making non-essential purchases.\n- You could also look for ways to cut back slightly on food and entertainment (both at INR 2,200) by cooking at home more often or choosing free leisure activities."
+}
+
+=== Unknown category (rent) ===
+Request: {"prompt":"How much did I spend on rent?"}
+Status: 200
+Response: {
+  "response": "There is no recorded expense for rent."
+}
+
+=== Combined question ===
+Request: {"prompt":"Where am I spending the most money and how much budget is left?"}
+Status: 200
+Response: {
+  "response": "You are spending the most money on shopping, with a total of INR 5,500. Your remaining budget is INR 6,500."
+}
+
+=== Empty prompt ===
+Request: {"prompt":"  "}
+Status: 400
+Response: {
+  "error": "prompt must be a non-empty string"
+}
+
+=== Bonus - add expense WITHOUT permission ===
+Request: {"prompt":"Add a food expense of INR 500."}
+Status: 200
+Response: {
+  "response": "You are not authorized to add expenses, so the food expense of INR 500 could not be recorded."
+}
+
+=== Bonus - add expense WITH permission ===
+Request: {"prompt":"Add a food expense of INR 500 and tell me my new total.","allowExpenseChanges":true}
+Status: 200
+Response: {
+  "response": "The food expense of INR 500 has been added, and your new total is INR 14,000."
+}

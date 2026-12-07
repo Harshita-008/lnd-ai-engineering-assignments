@@ -1,0 +1,63 @@
+
+=== Price of MacBook Air ===
+Request: {"prompt":"What is the price of MacBook Air?"}
+Status: 200
+Response: {
+  "response": "The price of the MacBook Air is INR 90,000. It currently has 16GB of RAM and is in stock (3 units available)."
+}
+
+=== Laptops under or equal to 60000 ===
+Request: {"prompt":"Which laptops do you have under or equal to INR 60,000?"}
+Status: 200
+Response: {
+  "response": "Here are the laptops available in our store under or equal to INR 60,000:\n\n- Lenovo IdeaPad: INR 45,000 (8GB RAM, 8 units in stock)\n- ASUS Vivobook: INR 55,000 (16GB RAM, 5 units in stock)\n- Dell Inspiron: INR 60,000 (16GB RAM, currently out of stock)"
+}
+
+=== Dell Inspiron availability ===
+Request: {"prompt":"Is Dell Inspiron available?"}
+Status: 200
+Response: {
+  "response": "Dell Inspiron is currently out of stock."
+}
+
+=== Available 16GB laptop within 60000 ===
+Request: {"prompt":"Recommend an available 16GB laptop within INR 60,000."}
+Status: 200
+Response: {
+  "response": "I recommend the ASUS Vivobook. It has 16GB of RAM, is priced at INR 55,000, and is currently in stock with 5 units available. \n\n(Note: The Dell Inspiron is also within your budget with 16GB RAM at INR 60,000, but it is currently out of stock.)"
+}
+
+=== Compare ASUS Vivobook with online prices ===
+Request: {"prompt":"Compare the ASUS Vivobook price in your store with online prices."}
+Status: 200
+Response: {
+  "response": "In our store, the ASUS Vivobook with 16GB RAM is available for INR 55,000.\n\nOnline prices for various ASUS Vivobook configurations and models vary widely depending on the specific specs:\n- ASUS India E-shop lists various Vivobook models with online prices ranging from INR 30,990 to INR 1,29,990 (Source: [ASUS India](https://www.asus.com/in/content/eshop-everyday-laptops)).\n- News reports on recent releases indicate new Vivobook 14 and 16 models starting around INR 75,990 online (Source: [The Indian Express](https://indianexpress.com/article/technology/laptops/asus-vivobook-zenbook-gaming-v16-laptop-launch-price-9833862/lite)).\n- Other specialized online listings range from INR 33,990 to over INR 1,00,000 depending on the processor, display, and RAM configuration (Sources: [CashKaro](https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india), [CashKaro Vivobook 15](https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india)).\n\nPlease note that online comparisons may not be exactly like-for-like as specifications (such as processor generation, display type, and storage) vary across different Vivobook models."
+}
+
+=== Laptop and accessories within 60000 ===
+Request: {"prompt":"I want a laptop and accessories (mouse and keyboard) within INR 60,000 in total. What should I buy?"}
+Status: 200
+Response: {
+  "response": "Here is a great setup within your INR 60,000 budget:\n\n- Lenovo IdeaPad (Laptop, 8GB RAM): INR 45,000\n- Logitech Mouse (Accessories): INR 1,500\n- Mechanical Keyboard (Accessories): INR 3,500\n\nTotal: INR 50,000 (leaving you INR 10,000 under your budget). All items are currently in stock."
+}
+
+=== General question ===
+Request: {"prompt":"What is an operating system?"}
+Status: 200
+Response: {
+  "response": "An operating system (OS) is the software that manages computer hardware and software resources and provides common services for computer programs. It acts as an intermediary between computer hardware and the user, handling tasks such as memory management, process scheduling, controlling input and output devices, and managing files and security. Examples include Microsoft Windows, macOS, Linux, Android, and iOS."
+}
+
+=== Assignment example (student, 16GB, 60000) ===
+Request: {"prompt":"I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"}
+Status: 200
+Response: {
+  "response": "We have two laptops in our store matching your budget (up to INR 60,000) and RAM requirement (at least 16GB):\n\n1. ASUS Vivobook - INR 55,000, 16GB RAM, 5 units in stock.\n2. Dell Inspiron - INR 60,000, 16GB RAM, currently out of stock (0 units).\n\nSince the Dell Inspiron is out of stock, I recommend the ASUS Vivobook. It fits your budget at INR 55,000, has 16GB RAM, and is available to buy right now."
+}
+
+=== Missing prompt ===
+Request: {}
+Status: 400
+Response: {
+  "error": "prompt must be a non-empty string"
+}

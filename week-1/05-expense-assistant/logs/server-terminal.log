@@ -1,0 +1,57 @@
+Smart Expense Assistant running on http://localhost:3005
+
+--- Agent run: "How much have I spent?" ---
+[tool executed] get_total_expenses | input: {} | output: {"currency":"INR","total":13500,"numberOfExpenses":10}
+[tool call] get_total_expenses -> {}
+[tool result] get_total_expenses (success): {"currency":"INR","total":13500,"numberOfExpenses":10}
+
+--- Agent run: "How much did I spend on food?" ---
+[tool executed] get_category_expenses | input: {"category":"food"} | output: {"found":true,"currency":"INR","category":"food","total":2200,"numberOfExpenses":3}
+[tool call] get_category_expenses -> {"category":"food"}
+[tool result] get_category_expenses (success): {"found":true,"currency":"INR","category":"food","total":2200,"numberOfExpenses":3}
+
+--- Agent run: "Which category is highest?" ---
+[tool executed] get_expense_breakdown | input: {} | output: {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],"highestCategories":["shopping"],"total":13500}
+[tool call] get_expense_breakdown -> {}
+[tool result] get_expense_breakdown (success): {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"categ
+
+--- Agent run: "How much budget remains?" ---
+[tool executed] get_budget_status | input: {} | output: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+[tool call] get_budget_status -> {}
+[tool result] get_budget_status (success): {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+
+--- Agent run: "Can I spend another INR 8,000?" ---
+[tool executed] get_budget_status | input: {"proposedAmount":8000} | output: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"proposedAmount":8000,"remainingAfterPurchase":-1500,"withinBudget":false,"exceedsBudgetBy":1500}
+[tool call] get_budget_status -> {"proposedAmount":8000}
+[tool result] get_budget_status (success): {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"proposedAmount":8000,"remainingAfterPurchase":-1500,"withinBudget":false,
+
+--- Agent run: "How can I reduce expenses?" ---
+[tool executed] get_expense_breakdown | input: {} | output: {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],"highestCategories":["shopping"],"total":13500}
+[tool call] get_expense_breakdown -> {}
+[tool result] get_expense_breakdown (success): {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"categ
+
+--- Agent run: "How much did I spend on rent?" ---
+[tool executed] get_category_expenses | input: {"category":"rent"} | output: {"found":false,"category":"rent","message":"No expenses recorded for category \"rent\".","availableCategories":["food","travel","shopping","entertainment","utilities"]}
+[tool call] get_category_expenses -> {"category":"rent"}
+[tool result] get_category_expenses (success): {"found":false,"category":"rent","message":"No expenses recorded for category \"rent\".","availableCategories":["food","travel","shopping","entertainm
+
+--- Agent run: "Where am I spending the most money and how much budget is left?" ---
+[tool executed] get_expense_breakdown | input: {} | output: {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],"highestCategories":["shopping"],"total":13500}
+[tool executed] get_budget_status | input: {} | output: {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+[tool call] get_expense_breakdown -> {}
+[tool call] get_budget_status -> {}
+[tool result] get_expense_breakdown (success): {"currency":"INR","breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"categ
+[tool result] get_budget_status (success): {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
+
+--- Agent run: "Add a food expense of INR 500." ---
+[tool executed] add_expense | input: {"category":"food","amount":500} | output: {"added":false,"message":"Not authorized. The user must send allowExpenseChanges: true with the request to add expenses."}
+[tool call] add_expense -> {"category":"food","amount":500}
+[tool result] add_expense (success): {"added":false,"message":"Not authorized. The user must send allowExpenseChanges: true with the request to add expenses."}
+
+--- Agent run: "Add a food expense of INR 500 and tell me my new total." ---
+[tool executed] add_expense | input: {"category":"food","amount":500} | output: {"added":true,"expense":{"id":11,"category":"food","amount":500},"note":"Saved in memory only. It will reset when the server restarts."}
+[tool executed] get_total_expenses | input: {} | output: {"currency":"INR","total":14000,"numberOfExpenses":11}
+[tool call] add_expense -> {"category":"food","amount":500}
+[tool call] get_total_expenses -> {}
+[tool result] add_expense (success): {"added":true,"expense":{"id":11,"category":"food","amount":500},"note":"Saved in memory only. It will reset when the server restarts."}
+[tool result] get_total_expenses (success): {"currency":"INR","total":14000,"numberOfExpenses":11}

@@ -1,0 +1,22 @@
+{
+  "name": "customer-support-assistant",
+  "version": "1.0.0",
+  "description": "AI customer support reply generator using the Gemini SDK",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "check": "node scripts/checkConnection.js",
+    "test:requests": "node scripts/testRequests.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^3.6.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
